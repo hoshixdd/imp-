@@ -1,6 +1,6 @@
 # SwapRack Studio
 
-An interactive engineering model for *SwapRack 4.0*, the proposed three-stream waste station in the VSU-Isabel IEng 152 mini feasibility study. The studio combines the study's preliminary dimensions with the later Easy-Release product illustration.
+An interactive engineering model for *SwapRack 4.0*, the proposed three-stream waste station in the VSU–Isabel IEng 152 mini feasibility study. The studio combines the study's preliminary dimensions with the later Easy-Release product illustration.
 
 ## Run locally
 
@@ -16,21 +16,21 @@ Open the local address printed by the server. To stop it, press Ctrl+C. The loca
 
 | Assembly | Preliminary specification | Source |
 | --- | --- | --- |
-| Main frame | 1,200 mm wide x 500 mm deep x 1,000 mm high envelope, excluding projecting pedals and basket. Coated 25 x 25 x 1.5 mm mild-steel tube, welded with replaceable bolted hardware. | Final revised study, pp. 4-6, 10-12 |
-| Waste streams | Green biodegradable, blue recyclable, red residual. Three nominal 530 x 970 mm flat woven PP sacks and a washable lined insert for wet waste. | pp. 4-6, 12 |
-| WeatherLock covers | Three nominal 300 x 300 x 3 mm UV-grade HDPE sheets, reinforced perimeter, manual U-handles, stainless piano hinges and EPDM seals. | pp. 4-6, 10-12 |
-| QuickSwap collars | Nominal 240 x 240 mm outside dimension, 25 x 3 mm flat bar, removable ring, rubber cushioning, two GH-201-B-type clamps per bay. | pp. 4-6, 12, 20 |
+| Main frame | 1,200 mm wide × 500 mm deep × 1,000 mm high envelope, excluding projecting pedals and basket. Coated 25 × 25 × 1.5 mm mild-steel tube, welded with replaceable bolted hardware. | Final revised study, pp. 4–6, 10–12 |
+| Waste streams | Green biodegradable, blue recyclable, red residual. Three nominal 530 × 970 mm flat woven PP sacks and a washable lined insert for wet waste. | pp. 4–6, 12 |
+| WeatherLock covers | Three nominal 300 × 300 × 3 mm UV-grade HDPE sheets, reinforced perimeter, manual U-handles, stainless piano hinges and EPDM seals. | pp. 4–6, 10–12 |
+| QuickSwap collars | Nominal 240 × 240 mm outside dimension, 25 × 3 mm flat bar, removable ring, rubber cushioning, two GH-201-B-type clamps per bay. | pp. 4–6, 12, 20 |
 | Independent pedal assemblies | Pedal, lever and guarded push rod lift one lid. Main hinge remains attached while its collar is serviced. | pp. 6, 12 |
-| Sack removal | Guided load slide, open front and horizontal transfer onto an adjacent supported receiving surface. | pp. 3-6, 11-12 |
+| Sack removal | Guided load slide, open front and horizontal transfer onto an adjacent supported receiving surface. | pp. 3–6, 11–12 |
 | Mobility and accessories | Four nominal 100 mm total-lock swivel casters, small side basket, two hooks, gloves and a spray bottle. | pp. 4, 12, 21 |
 
 The appearance illustration suggests a folding frame, a pedal-actuated retainer and a perforated insert. The later Easy-Release illustration governs the displayed cover, collar and open-front arrangement. The physical frame is welded, the pedals actuate lids, and wet waste uses a washable insert with leak-resistant lining. Digital explosion illustrates how parts relate.
 
 ## Cost basis and sourcing
 
-The Materials and costing panel contains the 36 purchase allowances from pp. 20-21, the material and joining alternatives from pp. 10-11, the operating assumptions on p. 22 and the matching procurement references on pp. 25-28. Amounts marked as estimates await quotes. The old ?350 caster allowance on p. 26 is superseded by the ?810 dual-lock variant on p. 21.
+The Materials and costing panel contains the 36 purchase allowances from pp. 20–21, the material and joining alternatives from pp. 10–11, the operating assumptions on p. 22 and the matching procurement references on pp. 25–28. Amounts marked as estimates await quotes. The old ₱350 caster allowance on p. 26 is superseded by the ₱810 dual-lock variant on p. 21.
 
-At ?17,900 per sale and ?11,965 direct materials, each sale contributes ?5,935 before monthly fixed costs. Payroll including the reserve is ?30,250/month, cash overhead is ?8,500/month, and ?80,000 of equipment is depreciated over 60 months. At ten units, accounting profit rounds to ?19,267/month or ?1,927/unit. Operating break-even rounds up to seven stations per month. The ?250,400 funding estimate includes equipment, deposit, initial inventory and one month of cash operating costs.
+At ₱17,900 per sale and ₱11,965 direct materials, each sale contributes ₱5,935 before monthly fixed costs. Payroll including the reserve is ₱30,250/month, cash overhead is ₱8,500/month, and ₱80,000 of equipment is depreciated over 60 months. At ten units, accounting profit rounds to ₱19,267/month or ₱1,927/unit. Operating break-even rounds up to seven stations per month. The ₱250,400 funding estimate includes equipment, deposit, initial inventory and one month of cash operating costs.
 
 ## Engineering validation still required
 
@@ -81,4 +81,3 @@ The current rendering assets include continuous bent lid grips, molded pedal pad
 The studio opens with the operator visible. Full demo plays a 39-second sequence covering foot-pedal disposal, manual lid-handle disposal, and sack exchange. Chapter buttons jump directly to each task. The progress slider supports forward and reverse seeking. Individual disposal and exchange actions also include the operator by default. Playback starts on request and respects reduced-motion preferences for automatic previews.
 
 The operator uses shaped procedural geometry, woven garment surface detail and contact targets attached to the moving hardware. These animations illustrate the proposed operating sequence and require prototype confirmation for physical reach and clearances.
-
