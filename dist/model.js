@@ -267,15 +267,6 @@ export function buildModel(T) {
     ring(cuff,.251,.251,-.003,.025,.003,sackMat);
     ring(cuff,.251,.251,.009,.003,.009,cream);
     ring(cuff,.252,.252,-.013,.003,.002,thread);
-    let insert;
-    if(i===0){
-      insert=make('insert','Washable wet-waste insert','sacks',[x,.196,0],[-.66,.08,-.30],
-        {qty:1,material:'Rigid washable polymer with leak-resistant liner',process:'Procure, line and fit',spec:'Insert envelope and liner fit are provisional.',purpose:'Contains wet biodegradable waste inside the green bay.'});
-      const liner=mat(0x727e68,0,.72);box(insert,0,.005,0,.190,.01,.195,liner);
-      for(const s of [-1,1]){
-        box(insert,s*.093,.329,0,.004,.651,.19,liner);box(insert,0,.329,s*.094,.189,.651,.004,liner);}
-      ring(insert,.20,.20,.655,.01,.008,rubber);
-    }
     const pedal=make('pedal','Foot pedal and lever','pedal',[x,.149,.202],[s*.22,-.10,.45],
       {material:'Coated steel and ribbed rubber',purpose:'Rotates on the front pivot to drive only this bay’s push rod.'});
     box(pedal,0,0,.046,.023,.014,.158,zinc);const pad=new T.Shape();pad.moveTo(-.044,-.031);pad.quadraticCurveTo(-.052,-.031,-.052,-.023);pad.lineTo(-.052,.024);pad.quadraticCurveTo(-.052,.031,-.044,.031);pad.lineTo(.044,.031);pad.quadraticCurveTo(.052,.031,.052,.024);pad.lineTo(.052,-.023);pad.quadraticCurveTo(.052,-.031,.044,-.031);pad.closePath();
@@ -314,7 +305,7 @@ export function buildModel(T) {
       cylinder(bearings,side+.012,y,z,.010,.018,zinc,'x');}
     const baseLength=Math.hypot(hingeY-.149,(-.15+.058)-(.202-.11));
     const slider=make('slider','Pull-out sack transfer slide','service',[x,.199,0],[s*.12,-.04,.42],
-      {stage:9,material:'Stainless runners and ribbed grip',purpose:'Moves the supported sack horizontally along guides to a level receiving surface. Proposed revision.'});
+      {stage:9,material:'Stainless runners and ribbed grip',purpose:'Pull the slide forward to bring the released sack through the open front. Return it after replacing the sack.'});
     box(slider,0,0,0,.336,.008,.454,zinc);
     for(const dx of [-.15,.15]){
       box(deck,dx,.012,0,.021,.015,.448,frameEdge);
@@ -322,14 +313,7 @@ export function buildModel(T) {
       rod(slider,[dx*.48,.002,.214],[dx*.48,.036,.246],.0065,silver);
     }
     rod(slider,[-.072,.036,.246],[.072,.036,.246],.008,black);
-    const transfer=make('surface','External receiving surface','service',[x,.18,.499],[0,0,0],
-      {qty:1,material:'Illustrative receiving surface',process:'External service equipment',purpose:'Provides continuous support beyond the frame during sack transfer.'});
-    box(transfer,i===0?-.19:.19,0,0,.735,.025,.51,zinc);box(transfer,0,-.108,.068,.30,.010,.26,frameEdge);
-    box(transfer,0,.011,-.260,.332,.003,.037,silver);
-    for(let dx of [-.105,0,.105]){
-      box(deck,dx,.0115,0,.028,.003,.463,cream);
-      box(transfer,dx,.0135,0,.028,.002,.508,cream);}
-    for(let dx of (i===0?[-.51,.14]:[-.14,.51]))for(let z of [-.215,.215])box(transfer,dx,-.096,z,.017,.168,.017,zinc);
+    for(const dx of [-.105,0,.105])box(deck,dx,.0115,0,.028,.003,.463,cream);
     // Cache the moving hardware once. These sockets drive the operator's grip and sole.
     const world=(node,px,py,pz)=>node.localToWorld(v(px,py,pz));
     targets[i]=()=>({
@@ -346,7 +330,7 @@ export function buildModel(T) {
       const open=eased(service/.48)*eased((6-service)/.24), released=eased((service-.36)/.56)*eased((6-service)/.30);
       const lift=eased((service-1.18)/.72)*eased((5.74-service)/.34);
       const move=eased(service-3)*eased((5.48-service)/.52);
-      slider.position.z+=.50*move;
+      slider.position.z+=.30*move;
       const serviceFoot=state.demo==='exchange'&&state.bay===i?eased((service-.15)/.30)*eased((2.37-service)/.33):0;
       const p=Math.max(serviceFoot,clamp(state.pedals?.[i]||0));
       pedal.rotation.x=.42*p;
@@ -358,27 +342,35 @@ export function buildModel(T) {
         const len=Math.hypot(hingeY+.058*Math.sin(a)-bot.y,-.15+.058*Math.cos(a)-bot.z);
         if(len<baseLength)lo=a;else hi=a;}
       const a=p?(lo+hi)/2:0;
-      rocker.rotation.x=-a;cover.rotation.x=-Math.max(a,1.27*Math.max(state.lids?.[i]||0,state.demo==='exchange'?eased((service-5.05)/.32)*eased((6-service)/.14):open));
+      rocker.rotation.x=-a;cover.rotation.x=-Math.max(a,1.27*Math.max(state.lids?.[i]||0,state.demo==='exchange'?0:open));
       const top=pins[1].position.set(0,hingeY+.058*Math.sin(a),-.15+.058*Math.cos(a));
       push.position.copy(top).add(bot).multiplyScalar(.5);
       push.scale.y=top.distanceTo(bot);push.userData.piece='Ø 12 × '+Math.round(push.scale.y*1000)+' mm';
       push.quaternion.setFromUnitVectors(v(0,1,0),top.clone().sub(bot).normalize());
       for(const lever of clampLevers)lever.rotation.x=-1.32*released;
-      retaining.position.y+=.092*lift;retaining.position.z-=.12*lift;
+      retaining.position.y+=.092*lift;
+      retaining.position.x+=(i===0?.40:-.40)*eased((service-1.55)/.35)*eased((5.74-service)/.34);
       const exchanging=service>0;
       bag.position.y+=.008;
-      bag.position.z+=.50*(exchanging?eased(service-3):move);
-      if(exchanging)bag.position.x+=(i===0?-.38:.38)*eased((service-4)*2);
-      if(insert)insert.position.z+=.50*move;
+      bag.position.z+=.30*(exchanging?eased(service-3):move);
+      if(exchanging){
+        const setDown=eased((service-4.09)/.31);
+        bag.position.x+=(i===0?-.38:.38)*setDown;
+        bag.position.z+=.20*setDown;
+        bag.position.y-=.203*setDown;
+      }
       replacement.visible=exchanging&&service>2.01;
       const unfold=eased((service-4.44)/.51),resecure=eased((service-5.05)/.48);
       replacement.scale.set(.94+.06*unfold,.075+.685*unfold+.24*resecure,.68+.32*unfold);
-      const bottom=.077+.126*unfold;
-      replacement.position.set(x,bottom-.195*replacement.scale.y,.50*(service<4.45?1:move)+.068*(1-unfold));
+      const bottom=.008+.195*unfold;
+      replacement.position.set(x,bottom-.195*replacement.scale.y,.30*(service<4.45?1:move)+.068*(1-unfold));
       const squash=.12*eased(service-1.8)*eased(6-service);
       bag.scale.y=1-squash;bag.position.y+=.195*squash;
-      cuff.scale.y=1-squash;cuff.position.y-=(.899-.195)*squash;cuff.position.z+=.50*move;
-      transfer.visible=transfer.visible&&service>2.01&&(exchanging||service<5.99);
+      cuff.scale.y=1-squash;cuff.position.y-=(.899-.195)*squash;
+      const fit=eased((service-4.49)/.47);
+      cuff.position.z+=.30*(exchanging?eased(service-3)*(1-fit)+move*fit:move)+.20*eased((service-4.09)/.31)*(1-fit);
+      cuff.position.x+=(i===0?-.38:.38)*eased((service-4.09)/.31)*(1-fit);
+      cuff.position.y-=.203*eased((service-4.09)/.31)*(1-fit);
       let f=state.filled===false||(!exchanging&&service>=5)?0:1;cloth.geometry=bagGeo[f];ink.geometry=printGeo[f];
     });
   });

@@ -17,14 +17,14 @@ Open the local address printed by the server. To stop it, press Ctrl+C. The loca
 | Assembly | Preliminary specification | Source |
 | --- | --- | --- |
 | Main frame | 1,200 mm wide × 500 mm deep × 1,000 mm high envelope, excluding projecting pedals and basket. Coated 25 × 25 × 1.5 mm mild-steel tube, welded with replaceable bolted hardware. | Final revised study, pp. 4–6, 10–12 |
-| Waste streams | Green biodegradable, blue recyclable, red residual. Three nominal 530 × 970 mm flat woven PP sacks and a washable lined insert for wet waste. | pp. 4–6, 12 |
+| Waste streams | Green biodegradable, blue recyclable, red residual. Three nominal 530 × 970 mm flat woven PP sacks secured by removable collar rings. | pp. 4–6, 12 |
 | WeatherLock covers | Three nominal 300 × 300 × 3 mm UV-grade HDPE sheets, reinforced perimeter, manual U-handles, stainless piano hinges and EPDM seals. | pp. 4–6, 10–12 |
 | QuickSwap collars | Nominal 240 × 240 mm outside dimension, 25 × 3 mm flat bar, removable ring, rubber cushioning, two GH-201-B-type clamps per bay. | pp. 4–6, 12, 20 |
 | Independent pedal assemblies | Pedal, lever and guarded push rod lift one lid. Main hinge remains attached while its collar is serviced. | pp. 6, 12 |
-| Sack removal | Guided load slide, open front and horizontal transfer onto an adjacent supported receiving surface. | pp. 3–6, 11–12 |
+| Sack removal | Guided load slide brings the sack forward through the open front for removal. | pp. 3–6, 11–12 |
 | Mobility and accessories | Four nominal 100 mm total-lock swivel casters, small side basket, two hooks, gloves and a spray bottle. | pp. 4, 12, 21 |
 
-The appearance illustration suggests a folding frame, a pedal-actuated retainer and a perforated insert. The later Easy-Release illustration governs the displayed cover, collar and open-front arrangement. The physical frame is welded, the pedals actuate lids, and wet waste uses a washable insert with leak-resistant lining. Digital explosion illustrates how parts relate.
+The appearance illustration suggests a folding frame, a pedal-actuated retainer and a perforated insert. The later Easy-Release illustration governs the displayed cover, collar and open-front arrangement. The physical frame is welded, the pedals actuate lids, and each bay uses a woven sack secured at its collar. Digital explosion illustrates how parts relate.
 
 ## Cost basis and sourcing
 
@@ -34,7 +34,7 @@ At ₱17,900 per sale and ₱11,965 direct materials, each sale contributes ₱5
 
 ## Engineering validation still required
 
-Check actual sack seams and clamp allowance, platform-to-receiver alignment, clearances through the full slide and pedal travel, fastener sizes and purchased caster drawings. Confirm the UV grade, seal and coating performance, drainage, closing behavior, brake function and stability with a physical prototype. The study's 10 kg per-bay screening target is provisional. The 50 kg sack description refers to rice packaging. The browser model illustrates qualitative kinematics and supplies no rated capacity, clearance certificate, force analysis or water-resistance measurement.
+Check actual sack seams and clamp allowance, slider guide engagement, clearances through the full slide and pedal travel, fastener sizes and purchased caster drawings. Confirm the UV grade, seal and coating performance, drainage, closing behavior, brake function and stability with a physical prototype. The study's 10 kg per-bay screening target is provisional. The 50 kg sack description refers to rice packaging. The browser model illustrates qualitative kinematics and supplies no rated capacity, clearance certificate, force analysis or water-resistance measurement.
 
 The course's facility drawing remains an AutoCAD deliverable unless the instructor approves a substitution. Product dimensions, material choices, local prices and sales scenarios remain preliminary.
 
@@ -44,7 +44,7 @@ The model geometry, motion and procedural surface appearance are project assets 
 
 ## Mechanism inspection revision
 
-From Product overview, open Collar cutaway, Pedal linkage or Sack transfer. Select a bay in Mechanisms. The assembly slider separates and reassembles the selected system. The sack removal slider releases the collar, then transfers the load to a separate receiving surface. Next and Previous also cover replacement and re-securing. The fixed platform and its wear strips remain attached.
+From Product overview, open Collar cutaway, Pedal linkage or Sack transfer. Select a bay in Mechanisms. The assembly slider separates and reassembles the selected system. The sack removal slider releases the collar, then brings the sack forward on its slider. Next and Previous also cover replacement and re-securing. The fixed platform and its wear strips remain attached.
 
 The lid pulls sit at the top center of each cover. The cross-shaft, crank, two pinned joints, push rod and contact rocker show a proposed pedal linkage. The modeled rod keeps a constant distance between its pins. Handle position, pivots, clearances and service motion are illustrative pending a fit trial.
 
@@ -58,7 +58,7 @@ The illustrated attachment rails, hinge brackets and mounting pads are proposed 
 
 The opening tour supports wheel scrubbing, drag-to-orbit, chapter selection, surface inspection, playback and reverse scrolling. Its stages separate covers, collars, sacks, linkages and running gear before returning to the assembled position. Select Watch operator demo for three animated sequences, switch bays, or scrub the timeline. The pedal diagram reads the current pin and lid positions from the model.
 
-This illustration-led revision introduces a top-centered lid handle, raised colored cover with sloping labeled face, upper collar toggle clamps, a guided horizontal load slide and a separate receiving bench. The full sack stays supported while sliding out. The bench holds the used sack and a spare sack during exchange. The operator is an original articulated 3D figure. Movements, reach, raised hood clearance and load slide dimensions are illustrative. The attached study's envelope and cost figures predate the revised hood and slider and require reconciliation before fabrication.
+This illustration-led revision introduces a top-centered lid handle, raised colored cover with sloping labeled face, upper collar toggle clamps, a guided horizontal load slide through the open front. The operator pulls the slider, grips the released sack and lowers it to the floor before fitting a replacement. The operator is an original articulated 3D figure. Movements, reach, raised hood clearance and load slide dimensions are illustrative. The attached study's envelope and cost figures predate the revised hood and slider and require reconciliation before fabrication.
 
 Interaction references supplied by the project owner: Code That Moves, Exploded Headphones; Innovation Fasteners, Gate Valve Exploded View; Animorio, Exploded Watch. The rack, its tour and its operator are implemented in the local project.
 
@@ -75,6 +75,10 @@ Tour wheel input and chapter selection use a damped progress target. The camera 
 The opening screen keeps the model, active bay and five action controls together. Select Assembly, Foot pedal, Lid handle, Sack collar or Sack exchange. One slider and play button control the selected action. Operator shows the animated person for disposal and sack exchange. Cutaway exposes the selected system. Select a visible part to see its material, digital envelope and related action. Caster selection offers its brake control. Reference contains searchable parts, drawing views, export and the study tables. Present opens the defense sequence.
 
 The current rendering assets include continuous bent lid grips, molded pedal pads, contoured polyurethane caster treads, spoked hubs and woven sack textures with colored selvage and stitched hems. Surface and finish details are illustrative. The local Three.js dependency remains bundled for offline use.
+
+## Product correction
+
+All three bays contain sacks held by collars. The bio insert and external receiving platform have been removed. The operator follows the moving toggle grips, ring and slider handle through removal and replacement. Slide travel is 300 mm so its runners retain overlap with the rack guides.
 
 ## Complete demonstration
 

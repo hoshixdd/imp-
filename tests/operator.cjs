@@ -42,12 +42,15 @@ const assert = require('assert/strict');
               if (phase >= 2.94 && phase <= 4) grips = anchors.slide;
               if (phase >= 4.09 && phase <= 4.40) grips = anchors.full;
               if (phase >= 4.49 && phase <= 4.96) grips = anchors.spare;
+              if (phase >= 5.04 && phase <= 5.40) grips = anchors.slide;
+              if (phase >= 5.49 && phase <= 5.76) grips = anchors.ring;
+              if (phase >= 5.82) grips = anchors.toggles;
               if (grips) hands.forEach((hand, i) => check(hand, [0, -.033, -.013], grips[i]));
             }
           }
         }
       }
-      return { samples, worstContact, finite, extraFrontBar: model.parts.some(n => n.userData.id.startsWith('retainer-')) };
+      return { samples, worstContact, finite, extraFrontBar: model.parts.some(n => /^(retainer|insert|surface)-/.test(n.userData.id)) };
     });
     assert(result.finite && !result.extraFrontBar && result.samples > 500 && result.worstContact < 1e-7, JSON.stringify(result));
     console.log('Operator contacts across all bays and three scenarios passed.', result);

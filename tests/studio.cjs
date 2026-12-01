@@ -60,7 +60,7 @@ const assert=require('assert/strict');
  await mode('overview');await act('inspectCollar');
  const slider=(id,value)=>p.locator(id).evaluate((input,v)=>{input.value=v;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));},String(value));
  await slider('#explode',70);assert.equal(await p.locator('#percent').innerText(),'70%');
- await act('inspectPedal');await act('pedal');await act('inspectTransfer');await slider('#removal',4);assert.match(await p.locator('#serviceLabel').innerText(),/Transfer/);
+ await act('inspectPedal');await act('pedal');await act('inspectTransfer');await slider('#removal',4);assert.match(await p.locator('#serviceLabel').innerText(),/Pull sack/);
  await act('inspectExit');
  await mode('overview');
  const canvas=p.locator('#scene canvas').first(),bounds=await canvas.boundingBox();

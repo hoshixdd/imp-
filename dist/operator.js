@@ -215,7 +215,7 @@ export function createOperator(T) {
     const approach=window(0,.19,.88,1,t),active=window(.11,.24,.82,.94,t);
     const phase=t*6;
     const crouch=exchange?keyed(phase,[[0,0],[.45,.14],[1.9,.13],[2.35,.20],[2.88,.47],[4,.43],[4.34,.18],[4.49,.52],[4.9,.24],[5,.42],[5.47,.34],[5.65,.13],[6,.07]])[0]:.052*active;
-    const transfer=exchange?window(2.4,3.94,4.9,5.45,phase):0;
+    const transfer=exchange?window(2.4,3.94,5.45,5.9,phase):0;
     const lateral=exchange?.183:.195;
     const px=x+sign*(lateral+.14*(1-approach)+.11*window(4.05,4.40,4.42,4.7,phase)) + (pedal?sign*.045*active:0);
     const pz=(exchange?.413:.38)+.19*(1-approach)+.43*transfer;
@@ -263,7 +263,7 @@ export function createOperator(T) {
         const clearance=Math.min(.045,p0.distanceTo(p1)*.12)*Math.sin(Math.PI*u);
         goal.y+=clearance;goal.z+=clearance;
       }
-      if(exchange&&nearSide&&phase>=4.96)goal.lerp(lidPoint,step(4.96,5.05,phase));
+
       hands[l.side]=goal;
     }
     // Shift the centre of mass toward distant targets before bending arms.

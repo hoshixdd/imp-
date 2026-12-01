@@ -4,7 +4,7 @@ export const chapters=[
  ['Retention','Release the collars','Two front toggles draw the removable ring onto the folded sack mouth. The platform below carries the waste load.','clamps-2','Toggle latch'],
  ['Containment','Follow the sack','The woven sack folds around a fixed collar. The blue, green and red labels identify the three waste streams.','cuff-2','Woven cuff'],
  ['Transmission','Trace the linkage','The front pedal rotates a cross-shaft. Its crank raises the pinned push rod and turns the rocker beneath the lid.','linkage-2','Push rod'],
- ['Mobility','Inspect the base','The pull-out slide guides a filled sack onto a receiving surface. Four braked swivel casters carry the assembled station.','slider-2','Transfer slide'],
+ ['Mobility','Inspect the base','The pull-out slide brings the released sack through the open front. Four braked swivel casters carry the assembled station.','slider-2','Transfer slide'],
  ['Reassembly','Back into service','Return the components to their mounting positions. Watch the operator use the station and change a sack.','wheel-3','Caster wheel']
 ];
 export function buildTour(host,handlers){

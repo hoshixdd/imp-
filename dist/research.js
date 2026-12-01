@@ -102,7 +102,7 @@ export function researchHTML() {
     table('Purchasing references', ['Source', 'Evidence'], Object.entries(sources).map(([id, [, , basis]]) => [sourceLink(id),basis])) +
     '<p>The four total-lock casters use the final ₱810 allowance per wheel. The selected ₱970 sheet price does not establish UV grade. Other BOM rows without supplier references use planning allowances.</p></details>' +
     '<details><summary>Model assumptions and validation</summary><p>The 1,200 × 500 × 1,000 mm planning envelope excludes the pedals and side basket. Each 300 mm square cover overlaps a nominal 240 mm square collar. The 530 mm flat sack width gives roughly 100 mm of perimeter allowance before seams and folds. All fit dimensions need checking against purchased samples.</p>' +
-    '<p>The open-front model follows the later product illustration. The cost table reproduces the original study, including two historical allowances for retainers and latch sets. The revised slide and its hardware require updated costing.</p>' +
+    '<p>The open-front model follows the later product illustration. The cost table reproduces the original study, including historical allowances for retainers, latch sets, a wet-waste insert and liners that have been removed from the displayed design. The revised slide and its hardware require updated costing.</p>' +
     '<p>Pivot locations, surface finishes, sack deformation and service motion are visual approximations. The 50 kg marking identifies rice packaging. The 10 kg per-bay study target still requires physical load, stability, clearance, brake and weather tests.</p></details>' +
     '<p>Source · SwapRack 4.0 Final Revised Feasibility Study, VSU–Isabel, IEng 152, A.Y. 2026–2027.</p></section>';
 }
