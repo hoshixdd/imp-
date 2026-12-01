@@ -14,7 +14,7 @@ const assert = require('assert/strict');
       const hands = actor.root.children.filter(n => n.name === 'Gloved hand');
       const feet = actor.root.children.filter(n => n.name === 'Work shoe');
       const smooth = n => { n = Math.max(0, Math.min(1, n)); return n * n * (3 - 2 * n); };
-      let worstContact = 0, samples = 0, finite = true;
+      let worstContact = 0, samples = 0, finite = true, worstCuffGap = 0;
       for (let bay = 0; bay < 3; bay++) {
         for (const mode of ['pedal', 'handle', 'exchange']) {
           for (let step = 0; step <= 120; step++) {
@@ -36,6 +36,12 @@ const assert = require('assert/strict');
             if (mode === 'pedal' && t >= .20 && t <= .88) check(feet[near], [0, .004, -.116], anchors.pedal);
             if (mode === 'handle' && t >= .20 && t <= .877) check(hands[near], [0, -.033, -.013], anchors.handle);
             if (mode === 'exchange') {
+              if(phase>0){
+                const sack=model.parts.find(n=>n.userData.id==='sack-'+bay);
+                const cuff=model.parts.find(n=>n.userData.id==='cuff-'+bay);
+                const mouth=sack.position.clone().add(new T.Vector3(0,.899*sack.scale.y,0));
+                worstCuffGap=Math.max(worstCuffGap,cuff.position.distanceTo(mouth));
+              }
               let grips;
               if (phase >= .32 && phase <= .96) grips = anchors.toggles;
               if (phase >= 1.14 && phase <= 1.92) grips = anchors.ring;
@@ -50,9 +56,9 @@ const assert = require('assert/strict');
           }
         }
       }
-      return { samples, worstContact, finite, extraFrontBar: model.parts.some(n => /^(retainer|insert|surface)-/.test(n.userData.id)) };
+      return { samples, worstContact, worstCuffGap, finite, extraFrontBar: model.parts.some(n => /^(retainer|insert|surface)-/.test(n.userData.id)) };
     });
-    assert(result.finite && !result.extraFrontBar && result.samples > 500 && result.worstContact < 1e-7, JSON.stringify(result));
+    assert(result.finite && result.worstCuffGap < 1e-7 && !result.extraFrontBar && result.samples > 500 && result.worstContact < 1e-7, JSON.stringify(result));
     console.log('Operator contacts across all bays and three scenarios passed.', result);
   } finally {
     await browser.close();

@@ -181,6 +181,11 @@ export function buildModel(T) {
       {spec:'240 × 240 mm outer target; 25 × 3 mm flat bar.',purpose:'Locates the sack mouth and receives the removable retaining ring.'});
     ring(collar,.24,.24,0,.025,.003,silver);for(let dx of [-.12,.12])for(let dz of [-.12,.12]){
       box(collar,dx+Math.sign(dx)*.039,-.010,dz,.082,.006,.023,frameEdge);box(collar,Math.sign(dx)*.188,.003,dz,.008,.033,.023,frameEdge);cylinder(collar,Math.sign(dx)*.188,.019,dz,.004,.006,silver);}
+    // Bent mounting ears bridge the collar brackets to the underside of the cross rails.
+    for(const dx of [-.188,.188])for(const dz of [-.12,.12]){
+      box(collar,dx,.010,dz,.008,.036,.023,frameEdge);
+      cylinder(collar,dx,.022,dz,.004,.010,silver,'x',12);
+    }
     const retaining=make('ring','Removable retaining ring','collar',[x,.912,0],[s*.17,.40,.04],{stage:5,spec:'Matched to 240 mm collar; actual folded sack fit requires a trial.'});
     ring(retaining,.252,.252,0,.011,.009,zinc);ring(retaining,.248,.248,-.006,.006,.006,rubber);
     const clamps=make('clamps','Toggle clamps','collar',[x,.895,0],[s*.16,.15,.3],
@@ -235,6 +240,9 @@ export function buildModel(T) {
     const hinge=make('hinge','Piano hinge','lid',[x,.96,-.151],[s*.19,.26,-.32],
       {material:'Stainless steel',process:'Cut continuous hinge and fasten',purpose:'Defines the independent rear lid pivot.'});
     box(hinge,0,-.008,-.003,.277,.017,.003,silver);
+    // The second leaf travels with the cover while sharing the fixed hinge pin.
+    box(cover,0,-.001,.010,.277,.003,.022,silver);
+    for(const dx of [-.11,-.05,.05,.11])cylinder(cover,dx,.002,.014,.003,.004,zinc,'y',12);
     for(let j=0;j<15;j++)cylinder(hinge,-.13+j*.0185,0,0,.004,.0165,j%2?zinc:silver,'x');
     for(let dx of [-.110,-.050,.05,.11])cylinder(hinge,dx,-.010,-.005,.003,.003,zinc,'z',6);
     for(let dx of [-.108,.108]){box(hinge,dx,-.025,-.046,.020,.012,.095,frameEdge);box(hinge,dx,-.014,-.004,.020,.022,.010,silver);cylinder(hinge,dx,-.018,-.085,.004,.004,silver,'y',6);}
@@ -267,6 +275,8 @@ export function buildModel(T) {
     ring(cuff,.251,.251,-.003,.025,.003,sackMat);
     ring(cuff,.251,.251,.009,.003,.009,cream);
     ring(cuff,.252,.252,-.013,.003,.002,thread);
+    const replacementCuff=new T.Group();root.add(replacementCuff);
+    for(const piece of cuff.children)replacementCuff.add(piece.clone());
     const pedal=make('pedal','Foot pedal and lever','pedal',[x,.149,.202],[s*.22,-.10,.45],
       {material:'Coated steel and ribbed rubber',purpose:'Rotates on the front pivot to drive only this bay’s push rod.'});
     box(pedal,0,0,.046,.023,.014,.158,zinc);const pad=new T.Shape();pad.moveTo(-.044,-.031);pad.quadraticCurveTo(-.052,-.031,-.052,-.023);pad.lineTo(-.052,.024);pad.quadraticCurveTo(-.052,.031,-.044,.031);pad.lineTo(.044,.031);pad.quadraticCurveTo(.052,.031,.052,.024);pad.lineTo(.052,-.023);pad.quadraticCurveTo(.052,-.031,.044,-.031);pad.closePath();
@@ -348,7 +358,9 @@ export function buildModel(T) {
       push.scale.y=top.distanceTo(bot);push.userData.piece='Ø 12 × '+Math.round(push.scale.y*1000)+' mm';
       push.quaternion.setFromUnitVectors(v(0,1,0),top.clone().sub(bot).normalize());
       for(const lever of clampLevers)lever.rotation.x=-1.32*released;
-      retaining.position.y+=.092*lift;
+      // Lift clear, then lower the ring onto the neighboring closed lid.
+      const parked=eased((service-1.65)/.25)*eased((5.74-service)/.34);
+      retaining.position.y+=.108*lift-.007*parked;
       retaining.position.x+=(i===0?.40:-.40)*eased((service-1.55)/.35)*eased((5.74-service)/.34);
       const exchanging=service>0;
       bag.position.y+=.008;
@@ -366,11 +378,13 @@ export function buildModel(T) {
       replacement.position.set(x,bottom-.195*replacement.scale.y,.30*(service<4.45?1:move)+.068*(1-unfold));
       const squash=.12*eased(service-1.8)*eased(6-service);
       bag.scale.y=1-squash;bag.position.y+=.195*squash;
-      cuff.scale.y=1-squash;cuff.position.y-=(.899-.195)*squash;
-      const fit=eased((service-4.49)/.47);
-      cuff.position.z+=.30*(exchanging?eased(service-3)*(1-fit)+move*fit:move)+.20*eased((service-4.09)/.31)*(1-fit);
-      cuff.position.x+=(i===0?-.38:.38)*eased((service-4.09)/.31)*(1-fit);
-      cuff.position.y-=.203*eased((service-4.09)/.31)*(1-fit);
+      // Each folded mouth remains attached to its own sack through the exchange.
+      if(exchanging){cuff.position.copy(bag.position);cuff.position.y+=.899*bag.scale.y;}
+      cuff.scale.y=bag.scale.y;
+      replacementCuff.visible=replacement.visible;
+      replacementCuff.scale.copy(replacement.scale);
+      replacementCuff.position.copy(replacement.position);
+      replacementCuff.position.y+=.899*replacement.scale.y;
       let f=state.filled===false||(!exchanging&&service>=5)?0:1;cloth.geometry=bagGeo[f];ink.geometry=printGeo[f];
     });
   });

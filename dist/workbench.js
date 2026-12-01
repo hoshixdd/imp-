@@ -30,11 +30,15 @@ export function createWorkbench(viewer,getState){
  const drawer=document.createElement('dialog');drawer.className='bench-drawer';document.body.append(drawer);
  const back=document.createElement('button');back.id='benchHome';back.textContent='Model studio';head.querySelector('.spacer').after(back);
  const bayOptions=streams.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('');
- overlay.innerHTML='<div class="bench-caption"><span class="bench-rev">EASY-RELEASE EDITION</span><h1>SwapRack 4.0</h1><p id="benchHint"></p><div id="partFocus" hidden></div></div><div class="bench-bay"><label for="streamSelect">Active bay</label><select id="streamSelect">'+bayOptions+'</select></div>';
+ overlay.innerHTML='<div class="bench-caption"><span class="bench-rev">PRODUCT WORKSPACE</span><h1>SwapRack<span>4.0</span></h1><p id="benchHint"></p><div id="partFocus" hidden></div></div><div class="bench-bay"><label for="streamSelect">Active bay</label><select id="streamSelect">'+bayOptions+'</select></div>';
  dock.innerHTML='<div class="bench-tabs" role="group" aria-label="Model actions">'+Object.entries(actions).map(([k,[ic,label]])=>'<button data-action="'+k+'">'+icon(ic)+'<span>'+label+'</span></button>').join('')+'</div><div class="bench-transport"><button id="benchPlay" aria-label="Play action"></button><div class="bench-track"><div><b id="benchStep"></b><output id="benchProgress"></output></div><input id="benchRange" aria-label="Action progress" type="range" min="0" max="100" step=".1" value="0"></div><div id="benchTools"></div></div>';
  const chapters=document.createElement('div');chapters.id='benchChapters';chapters.className='bench-chapters';
  chapters.innerHTML=['Foot pedal','Lid handle','Replace the sack'].map((label,index)=>'<button data-chapter="'+index+'">'+label+'</button>').join('');
  overlay.querySelector('.bench-caption').append(chapters);
+ const details=document.createElement('div');details.className='bench-spec';
+ details.innerHTML='<span>Design envelope</span><strong>1200 × 500 × 1000 <small>mm</small></strong><p>Nominal concept dimensions</p><div><span>Three waste streams</span><span>Easy-Release</span></div>';
+ overlay.querySelector('.bench-caption').append(details);
+ const orbitHelp=document.createElement('div');orbitHelp.className='bench-orbit';orbitHelp.textContent='Drag to orbit · Scroll to zoom · Select to inspect';stage.append(orbitHelp);
  chapters.onclick=e=>{const b=e.target.closest('[data-chapter]');if(!b)return;stop();apply([0,9/39,18/39][+b.dataset.chapter]);};
  const $=id=>document.getElementById(id);
  let kind='demo',value=0,raf=0,actor=true,cut=false,selected=null,scrollFrame=0,scrollGoal=0;
@@ -51,6 +55,8 @@ export function createWorkbench(viewer,getState){
  function display(){
    const [,label,hint,start,end]=actions[kind];
    $('benchHint').textContent=hint;
+   stage.dataset.mode=kind;
+   $('benchPlay').title=raf?'Pause sequence':'Play sequence';
    const chapter=demoChapter(value);
    $('benchChapters').hidden=kind!=='demo';
    for(const b of $('benchChapters').querySelectorAll('button'))b.setAttribute('aria-current',+b.dataset.chapter===chapter.index?'step':'false');
@@ -81,7 +87,7 @@ export function createWorkbench(viewer,getState){
    function tick(now){const t=Math.min(1,initial+(now-start)/duration);raf=t<1?requestAnimationFrame(tick):0;apply(t);}
    raf=requestAnimationFrame(tick);display();
  }
- function frame(){viewer.view(actor?(getState().bay===0?'operatorleft':'operator'):cut?(kind==='collar'?'collar':'linkage'):'Isometric');}
+ function frame(){viewer.view(actor?(getState().bay===0?'operatorleft':'operator'):cut?(kind==='collar'?'collar':'linkage'):'Isometric');if(actor)viewer.zoom(1.10);}
  function select(k,{retain=false,preview=false}={}){
    stop();kind=k;actor=['demo','pedal','handle','exchange'].includes(k);cut=k==='collar';getState().drawing=false;getState().ortho=false;getState().roll=false;getState().rain=false;if(k==='exchange')getState().locked=true;
    if(!retain)clearPart();textTools();apply(0);frame();
