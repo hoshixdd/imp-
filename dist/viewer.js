@@ -18,28 +18,28 @@ function isVisible(node) {
 }
 
 function addStudio(scene) {
-  const hemi = new THREE.HemisphereLight(0xe9f5ff,0x95a396,1.48);
+  const hemi = new THREE.HemisphereLight(0xd3e8ee,0x10241d,.82);
   scene.add(hemi);
   function light(color, power, xyz) {
     const light = new THREE.DirectionalLight(color,power);
     light.position.set(...xyz); scene.add(light); return light;
   }
-  const key=light(0xfff4e4,2.75,[-2,4,3]);
+  const key=light(0xffe5c4,3.4,[-2,4,3]);
   key.castShadow=true;
   Object.assign(key.shadow.camera,{left:-1.9,right:1.9,top:2,bottom:-2,near:.1,far:12});
   key.shadow.mapSize.set(2048,2048); key.shadow.bias=-.00035; key.shadow.normalBias=.003;
-  const fill=light(0xcaddeb,1.05,[3,2,4]);
-  const rim=light(0xeafff4,2.2,[1.5,3,-2]);
+  const fill=light(0xbbdaec,.55,[3,2,4]);
+  const rim=light(0x7fcbf0,3.0,[1.5,3,-2]);
   // A small procedural studio environment gives polished steel readable softbox reflections.
   const canvas=document.createElement('canvas'); canvas.width=256; canvas.height=128;
   const ctx=canvas.getContext('2d');
   const grad=ctx.createLinearGradient(0,0,0,128);
-  grad.addColorStop(0,'#c4ccca'); grad.addColorStop(.5,'#7b8588'); grad.addColorStop(.55,'#333d3d'); grad.addColorStop(1,'#545e56');
+  grad.addColorStop(0,'#303e40'); grad.addColorStop(.5,'#202d30'); grad.addColorStop(.55,'#0a1213'); grad.addColorStop(1,'#141c19');
   ctx.fillStyle=grad;ctx.fillRect(0,0,256,128);
   ctx.fillStyle='#fcfcf4';ctx.fillRect(25,22,64,15);ctx.fillRect(170,14,40,23);
   const env=new THREE.CanvasTexture(canvas);
   env.mapping=THREE.EquirectangularReflectionMapping; env.colorSpace=THREE.SRGBColorSpace;scene.environment=env;
-  scene.environmentIntensity=.65;
+  scene.environmentIntensity=.85;
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(32,32),new THREE.ShadowMaterial({opacity:.29,depthWrite:false}));
   floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;floor.position.y=-.004;scene.add(floor);
   const grid=new THREE.GridHelper(8,80,0x81958e,0x81958e);
@@ -101,7 +101,7 @@ export function createViewer(host,onSelect=()=>{}) {
   const studio=addStudio(scene), appearance=buildAppearance(model),operatorMeshes=[];operator.root.traverse(object=>{if(object.isMesh)operatorMeshes.push({object});});
   const ctxCanvas=document.createElement('canvas');
   Object.assign(ctxCanvas.style,{position:'absolute',inset:'0',width:'100%',height:'100%',display:'block',touchAction:'none',outlineOffset:'-3px',cursor:'grab'});
-  ctxCanvas.tabIndex=0;ctxCanvas.setAttribute('aria-label','Interactive SwapRack model. Drag to orbit. Use arrow keys to rotate, plus and minus to zoom, Home to fit.');
+  ctxCanvas.tabIndex=0;ctxCanvas.setAttribute('aria-label','Interactive SAKOFLOW model. Drag to orbit. Use arrow keys to rotate, plus and minus to zoom, Home to fit.');
   if(getComputedStyle(host).position==='static')host.style.position='relative';
   host.appendChild(ctxCanvas);
   const overlay=document.createElement('canvas');
@@ -112,7 +112,7 @@ export function createViewer(host,onSelect=()=>{}) {
   try{
     renderer=new THREE.WebGLRenderer({canvas:ctxCanvas,antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:false});
     renderer.outputColorSpace=THREE.SRGBColorSpace;
-    renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.88;
     renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     renderer.setClearColor(0,0);
   }catch(e){host.dataset.graphics='software';}
@@ -297,8 +297,8 @@ export function createViewer(host,onSelect=()=>{}) {
     if(old.selected!==s.selected){selectionAnchor=s.selected?model.parts.find(p=>p.userData.id===s.selected):null;}
     if(old.quality!==s.quality)resize();
     if(renderer)renderer.shadowMap.enabled=s.quality!=='Performance'&&s.studio!==false&&!s.drawing;
-    studio.rim.intensity=s.studio===false?.3:2.2;
-    studio.key.intensity=s.studio===false?1.5:3.1;
+    studio.rim.intensity=s.studio===false?.3:3.0;
+    studio.key.intensity=s.studio===false?1.5:3.4;
     if(host.dataset.drawing!==String(Boolean(s.drawing)))host.dataset.drawing=String(Boolean(s.drawing));
     invalidate();
   }
@@ -450,4 +450,5 @@ export function createViewer(host,onSelect=()=>{}) {
   setState(viewState);resize();
   return {parts:model.parts,driveView,linkagePose(bay){const group=model.parts.find(p=>p.userData.id==='linkage-'+bay),lid=model.parts.find(p=>p.userData.id==='lid-'+bay);return {pins:group.children.slice(0,2).map(pin=>[pin.position.z,pin.position.y]),angle:lid.rotation.x};},measureMode,setState,view,fit,zoom,focus,exportPNG,dispose,setPanMode(value){panMode=Boolean(value);},get software(){return !renderer||lost;}};
 }
+
 

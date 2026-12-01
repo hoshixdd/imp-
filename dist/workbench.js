@@ -33,7 +33,7 @@ export function createWorkbench(viewer,getState){
  const drawer=document.createElement('dialog');drawer.className='bench-drawer';document.body.append(drawer);
  const back=document.createElement('button');back.id='benchHome';back.textContent='Model studio';head.querySelector('.spacer').after(back);
  const bayOptions=streams.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('');
- overlay.innerHTML='<div class="bench-caption"><span class="bench-rev">PRODUCT WORKSPACE</span><h1>SwapRack<span>4.0</span></h1><p id="benchHint"></p><div id="partFocus" hidden></div></div><div class="bench-bay"><label for="streamSelect">Active bay</label><select id="streamSelect">'+bayOptions+'</select></div>';
+ overlay.innerHTML='<div class="bench-caption"><span class="bench-rev">DESIGNED FOR EVERYDAY CHANGE</span><h1>SAKOFLOW<span>Waste, in its place.</span></h1><p id="benchHint"></p><div id="partFocus" hidden></div></div><div class="bench-bay"><label for="streamSelect">Active bay</label><select id="streamSelect">'+bayOptions+'</select></div>';
  dock.innerHTML='<div class="bench-tabs" role="group" aria-label="Model actions">'+Object.entries(actions).map(([k,[ic,label]])=>'<button data-action="'+k+'">'+icon(ic)+'<span>'+label+'</span></button>').join('')+'</div><div class="bench-transport"><button id="benchPlay" aria-label="Play action"></button><div class="bench-track"><div><b id="benchStep"></b><output id="benchProgress"></output></div><input id="benchRange" aria-label="Action progress" type="range" min="0" max="100" step=".1" value="0"></div><div id="benchTools"></div></div>';
  const chapters=document.createElement('div');chapters.id='benchChapters';chapters.className='bench-chapters';
  chapters.innerHTML=['Foot pedal','Lid handle','Replace the sack'].map((label,index)=>'<button data-chapter="'+index+'">'+label+'</button>').join('');
@@ -129,5 +129,6 @@ export function createWorkbench(viewer,getState){
    scrollFrame=requestAnimationFrame(advance);
  };
  stage.addEventListener('wheel',wheel,{capture:true,passive:false});
- return {pick,open(){getState().bay=0;getState().grid=false;select('demo');},leave(){stop();if(drawer.open)drawer.close();},reference};
+ return {pick,open(){getState().bay=0;getState().grid=false;select('assemble');},leave(){stop();if(drawer.open)drawer.close();},reference};
 }
+

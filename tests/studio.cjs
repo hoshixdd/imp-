@@ -3,6 +3,11 @@ const assert=require('assert/strict');
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--enable-unsafe-swiftshader']});try{
  const p=await b.newPage({reducedMotion:'reduce'}), errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto('http://127.0.0.1:8478');await p.waitForSelector('.bench-dock');
  await p.setViewportSize({width:1366,height:768});
+ assert.equal(await p.locator('[data-action=assemble]').getAttribute('aria-pressed'),'true');
+ assert.equal(await p.locator('#studioMode').getAttribute('aria-pressed'),'true');
+ await p.click('#modelMode');
+ assert.equal(await p.locator('#benchRange').inputValue(),'0');
+ await p.click('[data-action=demo]');
  assert.equal(await p.locator('[data-action=demo]').getAttribute('aria-pressed'),'true');
  await p.locator('#benchRange').fill('30');assert.match(await p.locator('#benchStep').innerText(),/Lid handle/);
  await p.locator('#benchRange').fill('70');assert.match(await p.locator('#benchStep').innerText(),/Sack replacement/);
@@ -90,3 +95,4 @@ const assert=require('assert/strict');
  await mode('assembly');for(let i=0;i<11;i++)await act('stageNext');await mode('draw');await act('viewTop');const download=p.waitForEvent('download');await act('export');assert((await download).suggestedFilename().endsWith('.png'));
  await mode('cost');assert((await p.locator('.research').innerText()).includes('11,965'));await click('#present');for(let i=0;i<9;i++)await act('slideNext');await click('#reset');assert.equal(await p.locator('#title').textContent(),'Product overview');assert.deepEqual(errors,[]);console.log('All studio interaction and responsive checks passed.');
  }finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
+

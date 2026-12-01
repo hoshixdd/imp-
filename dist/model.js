@@ -2,20 +2,20 @@
    Dimensions are metres. Each part's origin is its physical pivot or assembly datum. */
 export function buildModel(T) {
   const root = new T.Group();
-  root.name = 'SwapRack 4.0';
+  root.name = 'SAKOFLOW';
   const parts = [], transforms = [], motions = [];
   const clamp = (n,lo=0,hi=1) => Math.max(lo,Math.min(hi,n));
   const eased = n => (n=clamp(n),n*n*(3-2*n));
   const v = (x,y,z) => new T.Vector3(x,y,z);
   const mat = (color, metalness=0, roughness=.56, extra={}) =>
     new T.MeshStandardMaterial({color,metalness,roughness,...extra});
-  const frame = mat(0x254b3e,.35,.47), frameEdge=mat(0x395b49,.4,.5);
-  const silver=mat(0xadbac0,.67,.32), zinc=mat(0x737f83,.52,.48);
+  const frame = mat(0x143d30,.56,.33), frameEdge=mat(0x395b49,.4,.5);
+  const silver=mat(0xb5c3c9,.82,.25), zinc=mat(0x737f83,.52,.48);
   const rubber=mat(0x262b29,0,.9), black=mat(0x151e1b,.16,.63);
   const cream=mat(0xe7dfbf,0,.92), thread=mat(0xa99c79,0,.92);
-  const colors=[0x258836,0x1955bf,0xbc3029];
-  const hex=['#367847','#2d6991','#9c453c'], streams=['Biodegradable','Recyclable','Non-biodegradable'];
-  const plastics=colors.map(c=>mat(c,.03,.49)), red=mat(0xcf4838,.04,.54);
+  const colors=[0x258836,0x1955bf,0x171c20];
+  const hex=['#367847','#2d6991','#252b30'], streams=['Biodegradable','Recyclable','Non-biodegradable'];
+  const plastics=colors.map(c=>mat(c,.12,.32)), red=mat(0xcf4838,.04,.54);
   const stageOf = {frame:1,service:2,casters:3,collar:4,lid:6,pedal:8,sacks:10,utility:11};
   const families = {
     frame:['Coated mild steel','Cut, jig-weld and coat','Carries the three bays on a common welded frame.'],
@@ -127,7 +127,7 @@ export function buildModel(T) {
       (depth+slack+crease)*Math.sign(cs)*Math.abs(cs)**.64];
   };
   const sackGeometry=(seed,fill)=>{
-    let p=[],uv=[],idx=[],steps=48,rows=30;
+    let p=[],uv=[],idx=[],steps=80,rows=48;
     for(let j=0;j<=rows;j++)for(let k=0;k<=steps;k++){
       p.push(...sackXYZ(k*2*Math.PI/steps,j/rows,fill,seed));uv.push(k/steps,j/rows);
       if(j<rows&&k<steps){let q=j*(steps+1)+k;idx.push(q,q+1,q+steps+1,q+1,q+steps+2,q+steps+1);}
@@ -508,3 +508,4 @@ export function buildModel(T) {
   update({locked:true,filled:true});
   return {root,parts,update,operatorTargets:bay=>targets[bay]()};
 }
+
