@@ -134,7 +134,8 @@ export function createViewer(host,onSelect=()=>{}) {
       if(!object.geometry.boundingBox)object.geometry.computeBoundingBox();
       if(object.geometry.boundingBox)box.union(object.geometry.boundingBox.clone().applyMatrix4(object.matrixWorld));
     }
-    if(s.demo&&!part){box.expandByPoint(V(-1.02,0,-.27));box.expandByPoint(V(1.02,1.73,1.12));}if(box.isEmpty())box.set(V(-.65,0,-.28),V(.65,1,.28));
+    if(s.demo==='relocate'&&!part){box.expandByPoint(V(-1.58,0,-.4));box.expandByPoint(V(1.6,1.73,.55));}
+    else if(s.demo&&!part){box.expandByPoint(V(-1.02,0,-.27));box.expandByPoint(V(1.02,1.73,1.12));}if(box.isEmpty())box.set(V(-.65,0,-.28),V(.65,1,.28));
     return box;
   }
   function frameBounds(part,instant=false,extent=null) {
@@ -284,6 +285,7 @@ export function createViewer(host,onSelect=()=>{}) {
   const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);
   function setState(next){
     clearHover();if(measuring&&marks.length) {marks=[];rulerNote.textContent='Select the first surface point';}const old=s;s={...s,...next};model.update(s);operator.update(s,s.demo?model.operatorTargets(s.bay):null);
+    if((s.demo==='relocate')!==(old.demo==='relocate'))view(s.demo==='relocate'?'Isometric':s.bay===0?'operatorleft':'operator');
     camera=s.drawing||s.ortho?ortho:persp;
     if(s.tourProgress!=null&&old.tourProgress!=null&&!reduced.matches){
       // Apply an incremental orbit so dragging still controls the viewing angle.

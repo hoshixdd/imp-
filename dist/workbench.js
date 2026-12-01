@@ -1,8 +1,9 @@
 import {icon} from './icons.js';
 import {researchHTML} from './research.js';
+import {relocationPose} from './relocation.js';
 
 const actions={
- demo:['play','Full demo','Watch the operator use both lid controls and replace a full sack.','Ready','Complete'],
+ demo:['play','Full demo','Watch the operator use the lids, replace a sack, and push SAKOFLOW to a new position.','Ready','Complete'],
  assemble:['explode','Assembly','Separate the rack or return every part to its mount.','Assembled','Exploded'],
  pedal:['mechanisms','Foot pedal','Follow the lower crank, push rod and roller as the lid opens.','Released','Pressed'],
  handle:['overview','Lid handle','Lift one cover by its handle. The pedal linkage stays at rest.','Closed','Open'],
@@ -15,10 +16,11 @@ const smooth=n=>{n=Math.min(1,Math.max(0,n));return n*n*(3-2*n);};
 const shortName=p=>p.name.split(' · ').pop();
 
 function demoChapter(value){
- const seconds=value*39,index=seconds<9?0:seconds<18?1:2;
- return {index,mode:['pedal','handle','exchange'][index],label:['Foot pedal','Lid handle','Sack replacement'][index],time:Math.min(1,(seconds-[0,9,18][index])/[9,9,21][index])};
+ const seconds=value*53,index=seconds<9?0:seconds<18?1:seconds<39?2:3;
+ return {index,mode:['pedal','handle','exchange','relocate'][index],label:['Foot pedal','Lid handle','Sack replacement','Relocate SAKOFLOW'][index],time:Math.min(1,(seconds-[0,9,18,39][index])/[9,9,21,14][index])};
 }
 function narration(mode,t){
+ if(mode==='relocate')return t<.12?'Release caster brakes before moving':t<.30?'Grip the pushing handle with both hands':t<.76?'Push SAKOFLOW to the new position':t<.90?'Stop and steady the rack':t<.98?'Engage the caster brakes':'Relocation complete — wheels locked';
  if(mode==='exchange'){
    const phase=t*6;
    return phase<.32?'Reach for the clamp grips':phase<.64?'Release the first clamp':phase<1.02?'Release the second clamp':phase<1.72?'Let the sack mouth drop clear of the collar':phase<2.25?'Crouch and grip the slider':phase<4.09?'Pull the supported sack forward':phase<4.44?'Set the released sack down':phase<5.04?'Unfold and position the fresh sack':phase<5.48?'Return the slider':phase<5.63?'Fold the fresh sack mouth over the collar':'Close both clamps to secure the sack';
@@ -36,13 +38,13 @@ export function createWorkbench(viewer,getState){
  overlay.innerHTML='<div class="bench-caption"><span class="bench-rev">DESIGNED FOR EVERYDAY CHANGE</span><h1>SAKOFLOW<span>Waste, in its place.</span></h1><p id="benchHint"></p><div id="partFocus" hidden></div></div><div class="bench-bay"><label for="streamSelect">Active bay</label><select id="streamSelect">'+bayOptions+'</select></div>';
  dock.innerHTML='<div class="bench-tabs" role="group" aria-label="Model actions">'+Object.entries(actions).map(([k,[ic,label]])=>'<button data-action="'+k+'">'+icon(ic)+'<span>'+label+'</span></button>').join('')+'</div><div class="bench-transport"><button id="benchPlay" aria-label="Play action"></button><div class="bench-track"><div><b id="benchStep"></b><output id="benchProgress"></output></div><input id="benchRange" aria-label="Action progress" type="range" min="0" max="100" step=".1" value="0"></div><div id="benchTools"></div></div>';
  const chapters=document.createElement('div');chapters.id='benchChapters';chapters.className='bench-chapters';
- chapters.innerHTML=['Foot pedal','Lid handle','Replace the sack'].map((label,index)=>'<button data-chapter="'+index+'">'+label+'</button>').join('');
+ chapters.innerHTML=['Foot pedal','Lid handle','Replace the sack','Relocate SAKOFLOW'].map((label,index)=>'<button data-chapter="'+index+'">'+label+'</button>').join('');
  overlay.querySelector('.bench-caption').append(chapters);
  const details=document.createElement('div');details.className='bench-spec';
  details.innerHTML='<span>Design envelope</span><strong>1200 × 500 × 1000 <small>mm</small></strong><p>Nominal concept dimensions</p><div><span>Three waste streams</span><span>Easy-Release</span></div>';
  overlay.querySelector('.bench-caption').append(details);
  const orbitHelp=document.createElement('div');orbitHelp.className='bench-orbit';orbitHelp.textContent='Drag to orbit · Scroll to zoom · Select to inspect';stage.append(orbitHelp);
- chapters.onclick=e=>{const b=e.target.closest('[data-chapter]');if(!b)return;stop();apply([0,9/39,18/39][+b.dataset.chapter]);};
+ chapters.onclick=e=>{const b=e.target.closest('[data-chapter]');if(!b)return;stop();apply([0,9/53,18/53,39/53][+b.dataset.chapter]);};
  const $=id=>document.getElementById(id);
  let kind='demo',value=0,raf=0,actor=true,cut=false,selected=null,scrollFrame=0,scrollGoal=0;
  function stop(){cancelAnimationFrame(raf);cancelAnimationFrame(scrollFrame);raf=scrollFrame=0;}
@@ -78,6 +80,9 @@ export function createWorkbench(viewer,getState){
    if(kind==='assemble'){s.explode=smooth(value);s.tourProgress=value*.845;}
    if(kind==='collar')s.service=value*2;
    if(mode==='exchange')s.service=progress*6;
+   if(mode==='relocate'){s.locked=relocationPose(progress).locked;s.roll=false;}
+   else if(s.relocating){s.locked=true;s.roll=false;}
+   s.relocating=mode==='relocate';
    const travel=actor?smooth((progress-.2)/.2)*smooth((.88-progress)/.18):progress;
    if(mode==='handle')s.lids[s.bay]=travel;
    if(mode==='pedal')s.pedals[s.bay]=travel;
@@ -86,7 +91,7 @@ export function createWorkbench(viewer,getState){
  function play(){
    if(raf){stop();display();return;}
    stop();if(value>=.999)apply(0);
-   const initial=value,start=performance.now(),duration=kind==='demo'?39000:actor?(kind==='exchange'?21000:9000):kind==='exchange'?11500:3800;
+   const initial=value,start=performance.now(),duration=kind==='demo'?53000:actor?(kind==='exchange'?21000:9000):kind==='exchange'?11500:3800;
    function tick(now){const t=Math.min(1,initial+(now-start)/duration);raf=t<1?requestAnimationFrame(tick):0;apply(t);}
    raf=requestAnimationFrame(tick);display();
  }

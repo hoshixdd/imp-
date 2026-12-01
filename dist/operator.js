@@ -1,6 +1,7 @@
 /* Original, procedural operator illustration. Coordinates are metres in rack space.
    Limb joints follow two-segment IK. The rig and prop poses depend only on the
    demonstration timeline, so seeking backwards reproduces the same contact. */
+import {relocationPose} from './relocation.js';
 export function createOperator(T) {
   const root = new T.Group();
   root.name = 'Service operator';
@@ -208,8 +209,31 @@ export function createOperator(T) {
   // cannot displace a hand from the mechanism it is demonstrating.
   function update(s={},anchors) {
     const mode=s.demo;
-    root.visible=['pedal','handle','exchange'].includes(mode);
+    root.visible=['pedal','handle','exchange','relocate'].includes(mode);
     if(!root.visible||!anchors)return;
+    if(mode==='relocate'){
+      const smooth=n=>step(0,1,n);
+      const t=sat(s.demoT||0),p=relocationPose(t),yaw=Math.PI/2;
+      root.position.set(0,0,0);rubbish.forEach(o=>o.visible=false);
+      const bodyX=p.offset+1.065+.19*(1-p.grip),bodyZ=.015;
+      const pelvisY=.90-.045*p.grip+.009*Math.sin(p.distance/.32*Math.PI*2)*p.walk;
+      hips.position.set(bodyX,pelvisY,bodyZ);hips.rotation.set(0,yaw,0);
+      torso.position.copy(hips.position);torso.rotation.set(-.23*p.grip,yaw,0,'YXZ');
+      head.rotation.set(.10*p.grip,0,0);hips.updateMatrixWorld(true);torso.updateMatrixWorld(true);
+      for(const l of limbs){
+        const shoulder=vec(l.side*.166,.415,.002).applyMatrix4(torso.matrixWorld);
+        const idle=vec(l.side*.22,.03,-.025).applyMatrix4(torso.matrixWorld);
+        const grip=anchors.push[l.side<0?1:0];
+        drawArm(l,shoulder,idle.lerp(grip,p.grip),yaw,p.grip);
+        const phaseOffset=l.side<0?0:.5,phase=p.distance/.32+phaseOffset;
+        const cycle=Math.floor(phase),fraction=phase-cycle,swing=smooth((fraction-.55)/.45);
+        const advance=(cycle+swing-phaseOffset)*.32;
+        const shoe=vec(1.12-advance+.19*(1-p.grip),.055*Math.sin(Math.PI*swing)*p.walk,l.side*.105);
+        const hip=vec(l.side*.087,-.035,0).applyMatrix4(hips.matrixWorld);
+        drawLeg(l,hip,shoe,yaw,0);
+      }
+      return;
+    }
     const t=sat(s.demoT||0),bay=Math.min(2,Math.max(0,s.bay||0)),x=(bay-1)*.4;
     const exchange=mode==='exchange', pedal=mode==='pedal', sign=bay===0?-1:1;
     const approach=window(0,.19,.88,1,t),active=window(.11,.24,.82,.94,t);
@@ -312,3 +336,4 @@ export function createOperator(T) {
   }
   return {root,update};
 }
+

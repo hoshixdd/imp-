@@ -1,5 +1,6 @@
 /* SAKOFLOW: dark photographic studio, warm typography, functional controls. */
 body.bench{--mint:#c9dbb8;background:#0c1110;color:#edf0e9;font-family:'Segoe UI',Arial,sans-serif}
+@media(max-width:760px){body.bench:has(#benchChapters:not([hidden])) .bench-caption{height:210px}body.bench:has(#benchChapters:not([hidden])) #scene{top:210px}body.bench:has(#benchChapters:not([hidden])) .viewhead{top:223px}.bench #benchChapters:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}body.bench #benchChapters:not([hidden]){display:grid}}
 .bench-caption{overflow-y:auto;scrollbar-width:thin}
 @media(max-height:800px) and (min-width:761px){.bench .bench-rev{font-size:10.5px;letter-spacing:1.8px}.bench .bench-caption h1{margin:10px 0}.bench .bench-caption h1 span{margin-top:10px}.bench .stream-key{margin-top:10px}.bench #benchHint{line-height:1.5}}
 .bench header{background:#0c1110;padding:0 32px;border-color:#28312e;height:80px;gap:20px}

@@ -10,6 +10,9 @@ const assert=require('assert/strict');
  assert.equal(await p.locator('[data-action=demo]').getAttribute('aria-pressed'),'true');
  await p.locator('#benchRange').fill('30');assert.match(await p.locator('#benchStep').innerText(),/Lid handle/);
  await p.locator('#benchRange').fill('70');assert.match(await p.locator('#benchStep').innerText(),/Sack replacement/);
+ await p.click('[data-chapter="3"]');assert.match(await p.locator('#benchStep').innerText(),/Relocate SAKOFLOW/);
+ await p.locator('#benchRange').fill('90');assert.match(await p.locator('#benchStep').innerText(),/Push SAKOFLOW/);
+ await p.locator('#benchRange').fill('100');assert.match(await p.locator('#benchStep').innerText(),/wheels locked/);
  await p.click('[data-chapter="0"]');assert.equal(await p.locator('#benchRange').inputValue(),'0');
  for(const k of ['assemble','pedal','handle','collar','exchange']){
    await p.click('[data-action="'+k+'"]');await p.locator('#benchRange').fill('55');

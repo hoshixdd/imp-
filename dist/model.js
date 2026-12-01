@@ -1,5 +1,6 @@
 /* SwapRack 4.0. All geometry, printed graphics and weave textures are procedural.
    Dimensions are metres. Each part's origin is its physical pivot or assembly datum. */
+import {relocationPose} from './relocation.js';
 export function buildModel(T) {
   const root = new T.Group();
   root.name = 'SAKOFLOW';
@@ -334,6 +335,7 @@ export function buildModel(T) {
       slide:[-1,1].map(n=>world(slider,n*.048,.036,.246)),
       full:[-1,1].map(n=>world(bag,n*.107,.72,.104)),
       spare:[-1,1].map(n=>world(replacement,n*.10,.83,.086))
+      ,push:[-.105,.105].map(z=>world(handle,.06,.025,z))
     });
     motions.push(state=>{
       const service=(state.bay===i?state.service:0)||0;
@@ -424,6 +426,11 @@ export function buildModel(T) {
     let lastTime,rollAngle=0,swivelAngle=0;
     motions.push(state=>{
       const t=state.time||0;const dt=clamp(t-(lastTime??t),0,.1);lastTime=t;
+      if(state.demo==='relocate'){
+        const p=relocationPose(state.demoT);
+        fork.rotation.y=Math.PI/2;wheel.rotation.x=-p.distance/.05;
+        brake.rotation.x=p.locked?.30:-.32;return;
+      }
       if(!state.locked&&state.roll){rollAngle+=dt*4;swivelAngle+=dt*.75;}
       if(state.locked&&!state.roll){rollAngle=0;swivelAngle=0;}
       fork.rotation.y=initial+.60*Math.sin(swivelAngle);wheel.rotation.x=rollAngle;
@@ -481,6 +488,7 @@ export function buildModel(T) {
   }
   batch(root);
   function update(state={}){
+    root.position.x=state.demo==='relocate'?relocationPose(state.demoT).offset:0;
     const explode=clamp(Number(state.explode)||0), stage=state.stage||0;
     for(const {p,base,offset,index} of transforms){
       const active=!state.group||state.group==='all'||p.userData.system===state.group;
