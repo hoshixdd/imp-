@@ -214,8 +214,8 @@ export function createOperator(T) {
     const exchange=mode==='exchange', pedal=mode==='pedal', sign=bay===0?-1:1;
     const approach=window(0,.19,.88,1,t),active=window(.11,.24,.82,.94,t);
     const phase=t*6;
-    const crouch=exchange?keyed(phase,[[0,0],[.45,.14],[1.9,.13],[2.35,.20],[2.88,.47],[4,.43],[4.34,.18],[4.49,.52],[4.9,.24],[5,.42],[5.47,.34],[5.65,.13],[6,.07]])[0]:.052*active;
-    const transfer=exchange?window(2.4,3.94,5.45,5.9,phase):0;
+    const crouch=exchange?keyed(phase,[[0,0],[.45,.10],[1.4,.09],[1.85,.22],[2.18,.47],[3.5,.43],[4,.43],[4.34,.18],[4.49,.52],[4.9,.24],[5,.42],[5.47,.34],[5.65,.13],[6,.07]])[0]:.052*active;
+    const transfer=exchange?window(2.18,3.50,5.45,5.9,phase):0;
     const lateral=exchange?.183:.195;
     const px=x+sign*(lateral+.14*(1-approach)+.11*window(4.05,4.40,4.42,4.7,phase)) + (pedal?sign*.045*active:0);
     const pz=(exchange?.413:.38)+.19*(1-approach)+.43*transfer;
@@ -247,14 +247,14 @@ export function createOperator(T) {
       }else{
         const sideIndex=l.side<0?0:1;
         const sequence=[
-          [0,idle],[.32,anchors.toggles[sideIndex]],[.96,anchors.toggles[sideIndex]],
-          [1.14,anchors.ring[sideIndex]],[1.92,anchors.ring[sideIndex]],
-          [2.28,vec(x+l.side*.12,.76,.37)],[2.94,anchors.slide[sideIndex]],
+          [0,idle],[.32,anchors.toggles[sideIndex]],[1.10,anchors.toggles[sideIndex]],
+          [1.42,vec(x+l.side*.15,.85,.38)],[1.72,vec(x+l.side*.15,.75,.39)],
+          [2.18,anchors.slide[sideIndex]],
           [4,anchors.slide[sideIndex]],[4.09,anchors.full[sideIndex]],[4.40,anchors.full[sideIndex]],
           [4.49,anchors.spare[sideIndex]],[4.96,anchors.spare[sideIndex]],
           [5.04,anchors.slide[sideIndex]],[5.40,anchors.slide[sideIndex]],
-          [5.49,anchors.ring[sideIndex]],[5.76,anchors.ring[sideIndex]],
-          [5.82,anchors.toggles[sideIndex]],[6,anchors.toggles[sideIndex]]
+          [5.49,anchors.spare[sideIndex]],[5.55,anchors.spare[sideIndex]],
+          [5.63,anchors.toggles[sideIndex]],[6,anchors.toggles[sideIndex]]
         ];
         let k=1;while(k<sequence.length-1&&phase>sequence[k][0])k++;
         const [t0,p0]=sequence[k-1],[t1,p1]=sequence[k],u=step(t0,t1,phase);
@@ -287,11 +287,11 @@ export function createOperator(T) {
       const strideArc=Math.sin(Math.PI*moveIn)*.054;
       const foot=vec(x+sign*(lateral+.15*(1-moveIn))+l.side*.095,0,
          .49+.21*(1-moveIn)+(nearSide?-.04:.062));
-      if(exchange){const shift=nearSide?window(2.14,2.65,6.01,6.3,phase):window(2.48,2.92,6.01,6.3,phase);foot.z+=.41*shift;foot.x+=sign*.07*shift;foot.y+=.057*Math.sin(Math.PI*shift);}
+      if(exchange){const shift=nearSide?window(1.72,2.18,6.01,6.3,phase):window(1.94,2.25,6.01,6.3,phase);foot.z+=.41*shift;foot.x+=sign*.07*shift;foot.y+=.057*Math.sin(Math.PI*shift);}
       foot.y+=strideArc;
       let pitch=0,footYaw=yaw;
       if(nearSide&&(pedal||exchange)){ 
-        const f=exchange?window(.0,.15,2.37,2.68,phase):window(.075,.20,.88,.99,t);
+        const f=exchange?window(.0,.15,1.42,1.72,phase):window(.075,.20,.88,.99,t);
         // The front outsole touches the colored pedal as it rotates downward.
         pitch=anchors.tilt*f;footYaw=yaw*(1-f);
         const soleOffset=vec(0,.004,-.116).applyAxisAngle(vec(1,0,0),pitch);

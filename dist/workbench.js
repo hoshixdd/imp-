@@ -6,7 +6,7 @@ const actions={
  assemble:['explode','Assembly','Separate the rack or return every part to its mount.','Assembled','Exploded'],
  pedal:['mechanisms','Foot pedal','Follow the lower crank, push rod and roller as the lid opens.','Released','Pressed'],
  handle:['overview','Lid handle','Lift one cover by its handle. The pedal linkage stays at rest.','Closed','Open'],
- collar:['parts','Sack collar','Open the front toggles and lift the ring off the folded sack lip.','Clamped','Ring released'],
+ collar:['parts','Sack collar','Release both front clamps and watch the sack mouth fall free of the fixed collar.','Clamped','Sack released'],
  exchange:['assembly','Sack exchange','Release the collar, slide the load out, then fit a fresh sack.','Secured','Replacement secured']
 };
 const streams=['Biodegradable','Recyclable','Non-biodegradable'];
@@ -19,7 +19,10 @@ function demoChapter(value){
  return {index,mode:['pedal','handle','exchange'][index],label:['Foot pedal','Lid handle','Sack replacement'][index],time:Math.min(1,(seconds-[0,9,18][index])/[9,9,21][index])};
 }
 function narration(mode,t){
- if(mode==='exchange')return ['Approach the collar','Release both toggle clamps','Lift the retaining ring','Reach for the slide','Grip and pull the slider','Fit and unfold a fresh sack','Secure the collar and close the lid'][Math.min(6,Math.floor(t*7))];
+ if(mode==='exchange'){
+   const phase=t*6;
+   return phase<.32?'Reach for the clamp grips':phase<.64?'Release the first clamp':phase<1.02?'Release the second clamp':phase<1.72?'Let the sack mouth drop clear of the collar':phase<2.25?'Crouch and grip the slider':phase<4.09?'Pull the supported sack forward':phase<4.44?'Set the released sack down':phase<5.04?'Unfold and position the fresh sack':phase<5.48?'Return the slider':phase<5.63?'Fold the fresh sack mouth over the collar':'Close both clamps to secure the sack';
+ }
  return t<.2?'Approach and position the grip':t<.4?(mode==='pedal'?'Press the pedal to raise the lid':'Lift the lid by its top handle'):t<.48?'Keep the opening clear':t<.68?'Drop the waste into the sack':t<.88?'Lower the lid gently':'Release and step back';
 }
 
@@ -60,7 +63,7 @@ export function createWorkbench(viewer,getState){
    const chapter=demoChapter(value);
    $('benchChapters').hidden=kind!=='demo';
    for(const b of $('benchChapters').querySelectorAll('button'))b.setAttribute('aria-current',+b.dataset.chapter===chapter.index?'step':'false');
-   $('benchStep').textContent=actor?'Operator · '+label:kind==='exchange'?['Sack secured','Release front toggles','Lift retaining ring','Grasp the slide handle','Pull the sack forward on the slider','Fit replacement sack','Lock the ring'][Math.round(value*6)]:label+' · '+(value===0?start:value===1?end:'In motion');
+   $('benchStep').textContent=actor?'Operator · '+label:kind==='exchange'?['Sack secured','Release front toggles','Let the sack mouth drop','Grasp the slide handle','Pull the sack forward on the slider','Fit replacement sack','Close both clamps'][Math.round(value*6)]:label+' · '+(value===0?start:value===1?end:'In motion');
    if(kind==='demo')$('benchStep').textContent=chapter.label+' — '+narration(chapter.mode,chapter.time);
    else if(actor)$('benchStep').textContent=narration(kind,value);
    if(kind==='assemble'&&value>0&&value<1)$('benchStep').textContent=['Separating covers','Releasing collars','Separating sacks','Exposing the linkages','Separating base hardware'][Math.min(4,Math.floor(value*5))];

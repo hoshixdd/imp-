@@ -17,9 +17,9 @@ Open the local address printed by the server. To stop it, press Ctrl+C. The loca
 | Assembly | Preliminary specification | Source |
 | --- | --- | --- |
 | Main frame | 1,200 mm wide × 500 mm deep × 1,000 mm high envelope, excluding projecting pedals and basket. Coated 25 × 25 × 1.5 mm mild-steel tube, welded with replaceable bolted hardware. | Final revised study, pp. 4–6, 10–12 |
-| Waste streams | Green biodegradable, blue recyclable, red residual. Three nominal 530 × 970 mm flat woven PP sacks secured by removable collar rings. | pp. 4–6, 12 |
+| Waste streams | Green biodegradable, blue recyclable, red residual. Three nominal 530 × 970 mm flat woven PP sacks secured directly by collar clamps. | pp. 4–6, 12 |
 | WeatherLock covers | Three nominal 300 × 300 × 3 mm UV-grade HDPE sheets, reinforced perimeter, manual U-handles, stainless piano hinges and EPDM seals. | pp. 4–6, 10–12 |
-| QuickSwap collars | Nominal 240 × 240 mm outside dimension, 25 × 3 mm flat bar, removable ring, rubber cushioning, two GH-201-B-type clamps per bay. | pp. 4–6, 12, 20 |
+| QuickSwap collars | Nominal 240 × 240 mm outside dimension, 25 × 3 mm flat bar, fixed seating rim, rubber cushioning, two GH-201-B-type clamps per bay. | pp. 4–6, 12, 20 |
 | Independent pedal assemblies | Pedal, lever and guarded push rod lift one lid. Main hinge remains attached while its collar is serviced. | pp. 6, 12 |
 | Sack removal | Guided load slide brings the sack forward through the open front for removal. | pp. 3–6, 11–12 |
 | Mobility and accessories | Four nominal 100 mm total-lock swivel casters, small side basket, two hooks, gloves and a spray bottle. | pp. 4, 12, 21 |
@@ -79,6 +79,10 @@ The current rendering assets include continuous bent lid grips, molded pedal pad
 ## Product correction
 
 All three bays contain sacks held by collars. The bio insert and external receiving platform have been removed. The operator follows the moving toggle grips, ring and slider handle through removal and replacement. Slide travel is 300 mm so its runners retain overlap with the rack guides.
+
+## Clamp release and sack settling
+
+The collar stays mounted during exchange. The operator opens the two clamps in sequence. After both are open, the sack mouth contracts and drops below the collar, with a short settling motion. The operator then grips the slider, pulls the supported sack forward, replaces the sack, returns the slide and closes the clamps. Sack settling is timeline-driven animation and requires prototype verification.
 
 ## Complete demonstration
 

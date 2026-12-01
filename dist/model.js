@@ -178,7 +178,7 @@ export function buildModel(T) {
     box(deck,0,0,0,.361,.011,.468,zinc);box(deck,0,.006,0,.352,.008,.461,mat(0x9ca99a,.12,.67));
     for(let z of [-.205,.205])for(let dx of [-.146,.146])cylinder(deck,dx,.012,z,.005,.002,silver,'y',6);
     const collar=make('collar','Fixed collar','collar',[x,.895,0],[s*.15,.23,-.18],
-      {spec:'240 × 240 mm outer target; 25 × 3 mm flat bar.',purpose:'Locates the sack mouth and receives the removable retaining ring.'});
+      {spec:'240 × 240 mm outer target; 25 × 3 mm flat bar.',purpose:'Locates the folded sack mouth under the front clamps.'});
     ring(collar,.24,.24,0,.025,.003,silver);for(let dx of [-.12,.12])for(let dz of [-.12,.12]){
       box(collar,dx+Math.sign(dx)*.039,-.010,dz,.082,.006,.023,frameEdge);box(collar,Math.sign(dx)*.188,.003,dz,.008,.033,.023,frameEdge);cylinder(collar,Math.sign(dx)*.188,.019,dz,.004,.006,silver);}
     // Bent mounting ears bridge the collar brackets to the underside of the cross rails.
@@ -186,10 +186,10 @@ export function buildModel(T) {
       box(collar,dx,.010,dz,.008,.036,.023,frameEdge);
       cylinder(collar,dx,.022,dz,.004,.010,silver,'x',12);
     }
-    const retaining=make('ring','Removable retaining ring','collar',[x,.912,0],[s*.17,.40,.04],{stage:5,spec:'Matched to 240 mm collar; actual folded sack fit requires a trial.'});
+    const retaining=make('ring','Fixed clamp seating rim','collar',[x,.912,0],[s*.17,.40,.04],{stage:5,spec:'Fixed rim at the 240 mm collar. The front clamps secure the folded sack mouth.'});
     ring(retaining,.252,.252,0,.011,.009,zinc);ring(retaining,.248,.248,-.006,.006,.006,rubber);
     const clamps=make('clamps','Toggle clamps','collar',[x,.895,0],[s*.16,.15,.3],
-      {stage:5,material:'Plated steel and molded grip',process:'Procure and bolt on',spec:'GH-201-B type or equivalent. Placement illustrative.',purpose:'Clamps the upper ring onto the folded sack mouth.'});
+      {stage:5,material:'Plated steel and molded grip',process:'Procure and bolt on',spec:'GH-201-B type or equivalent. Placement illustrative.',purpose:'Holds the folded sack mouth at the fixed collar. Releasing both grips lets the fabric fall clear.'});
     const clampLevers=[];
     for(let dx of [-.105,.105]){
       box(collar,dx,-.014,.181,.024,.01,.129,frameEdge);
@@ -259,9 +259,9 @@ export function buildModel(T) {
     const ink=mesh(bag,printGeo[1],mat(0xffffff,0,1,{map:labelTex(i,'sack'),transparent:true,alphaTest:.10,polygonOffset:true,polygonOffsetFactor:-2}));
     for(let k of [0,1]){let a=k?1.63:4.60;for(let j=0;j<12;j++){
       let t0=j/12,t1=(j+1)/12;rod(bag,sackXYZ(a,t0,1,i),sackXYZ(a,t1,1,i),.0016,thread,6);}}
-    // A folded woven cuff crosses the fixed collar and is captured by the removable ring.
+    // A folded woven cuff crosses the fixed collar and is secured directly by the clamps.
     const cuff=make('cuff','Folded woven sack mouth','collar',[x,.899,0],[s*.15,.32,-.06],
-      {material:'Woven polypropylene',purpose:'The mouth folds over the fixed collar. The removable ring traps this fold when both toggles close.'});
+      {material:'Woven polypropylene',purpose:'The mouth folds over the fixed collar and is held by the clamps. Opening both clamps releases the fabric.'});
     // Continuous fabric turns over the rim from the gathered sack neck.
     const foldPositions=[],foldUV=[],foldIndices=[];
     for(let k=0;k<=64;k++){
@@ -337,11 +337,10 @@ export function buildModel(T) {
     });
     motions.push(state=>{
       const service=(state.bay===i?state.service:0)||0;
-      const open=eased(service/.48)*eased((6-service)/.24), released=eased((service-.36)/.56)*eased((6-service)/.30);
-      const lift=eased((service-1.18)/.72)*eased((5.74-service)/.34);
-      const move=eased(service-3)*eased((5.48-service)/.52);
+      const open=eased(service/.48)*eased((6-service)/.24);
+      const move=eased((service-2.25)/1.25)*eased((5.48-service)/.52);
       slider.position.z+=.30*move;
-      const serviceFoot=state.demo==='exchange'&&state.bay===i?eased((service-.15)/.30)*eased((2.37-service)/.33):0;
+      const serviceFoot=state.demo==='exchange'&&state.bay===i?eased((service-.15)/.30)*eased((1.72-service)/.30):0;
       const p=Math.max(serviceFoot,clamp(state.pedals?.[i]||0));
       pedal.rotation.x=.42*p;
       const bot=pins[0].position.set(0,.149+.11*Math.sin(pedal.rotation.x),.202-.11*Math.cos(pedal.rotation.x));
@@ -357,14 +356,15 @@ export function buildModel(T) {
       push.position.copy(top).add(bot).multiplyScalar(.5);
       push.scale.y=top.distanceTo(bot);push.userData.piece='Ø 12 × '+Math.round(push.scale.y*1000)+' mm';
       push.quaternion.setFromUnitVectors(v(0,1,0),top.clone().sub(bot).normalize());
-      for(const lever of clampLevers)lever.rotation.x=-1.32*released;
-      // Lift clear, then lower the ring onto the neighboring closed lid.
-      const parked=eased((service-1.65)/.25)*eased((5.74-service)/.34);
-      retaining.position.y+=.108*lift-.007*parked;
-      retaining.position.x+=(i===0?.40:-.40)*eased((service-1.55)/.35)*eased((5.74-service)/.34);
+      // Release each grip in order. The collar and its seating rim remain mounted.
+      for(let side=0;side<clampLevers.length;side++){
+        const release=eased((service-(side===0?.36:.64))/.36);
+        const close=eased((service-(side===0?5.65:5.82))/.18);
+        clampLevers[side].rotation.x=-1.32*release*(1-close);
+      }
       const exchanging=service>0;
       bag.position.y+=.008;
-      bag.position.z+=.30*(exchanging?eased(service-3):move);
+      bag.position.z+=.30*(exchanging?eased((service-2.25)/1.25):move);
       if(exchanging){
         const setDown=eased((service-4.09)/.31);
         bag.position.x+=(i===0?-.38:.38)*setDown;
@@ -376,11 +376,16 @@ export function buildModel(T) {
       replacement.scale.set(.94+.06*unfold,.075+.685*unfold+.24*resecure,.68+.32*unfold);
       const bottom=.008+.195*unfold;
       replacement.position.set(x,bottom-.195*replacement.scale.y,.30*(service<4.45?1:move)+.068*(1-unfold));
-      const squash=.12*eased(service-1.8)*eased(6-service);
-      bag.scale.y=1-squash;bag.position.y+=.195*squash;
+      // Gravity-shaped settling starts only once the second clamp is fully open.
+      const fall=clamp((service-1.02)/.62);
+      const settle=1-Math.pow(1-fall*fall,2);
+      const squash=.22*settle;
+      const bounce=.009*Math.sin((service-1.64)*17)*Math.exp(-Math.max(0,service-1.64)*7)*eased((service-1.64)/.10);
+      bag.scale.set(1+.015*settle,1-squash,1+.025*settle);
+      bag.position.y+=.195*squash+bounce;
       // Each folded mouth remains attached to its own sack through the exchange.
       if(exchanging){cuff.position.copy(bag.position);cuff.position.y+=.899*bag.scale.y;}
-      cuff.scale.y=bag.scale.y;
+      cuff.scale.set(1-.20*settle,bag.scale.y,1-.20*settle);
       replacementCuff.visible=replacement.visible;
       replacementCuff.scale.copy(replacement.scale);
       replacementCuff.position.copy(replacement.position);

@@ -14,7 +14,7 @@ const assert = require('assert/strict');
       const hands = actor.root.children.filter(n => n.name === 'Gloved hand');
       const feet = actor.root.children.filter(n => n.name === 'Work shoe');
       const smooth = n => { n = Math.max(0, Math.min(1, n)); return n * n * (3 - 2 * n); };
-      let worstContact = 0, samples = 0, finite = true, worstCuffGap = 0;
+      let worstContact = 0, samples = 0, finite = true, worstCuffGap = 0, worstRimShift = 0, dropBeforeRelease = false;
       for (let bay = 0; bay < 3; bay++) {
         for (const mode of ['pedal', 'handle', 'exchange']) {
           for (let step = 0; step <= 120; step++) {
@@ -43,22 +43,25 @@ const assert = require('assert/strict');
                 worstCuffGap=Math.max(worstCuffGap,cuff.position.distanceTo(mouth));
               }
               let grips;
-              if (phase >= .32 && phase <= .96) grips = anchors.toggles;
-              if (phase >= 1.14 && phase <= 1.92) grips = anchors.ring;
-              if (phase >= 2.94 && phase <= 4) grips = anchors.slide;
+              const rim=model.parts.find(n=>n.userData.id==='ring-'+bay);
+              worstRimShift=Math.max(worstRimShift,rim.position.distanceTo(new T.Vector3((bay-1)*.4,.912,0)));
+              const sack=model.parts.find(n=>n.userData.id==='sack-'+bay);
+              if(phase<=1.02 && sack.scale.y<.999999)dropBeforeRelease=true;
+              if (phase >= .32 && phase <= 1.10) grips = anchors.toggles;
+              if (phase >= 2.18 && phase <= 4) grips = anchors.slide;
               if (phase >= 4.09 && phase <= 4.40) grips = anchors.full;
               if (phase >= 4.49 && phase <= 4.96) grips = anchors.spare;
               if (phase >= 5.04 && phase <= 5.40) grips = anchors.slide;
-              if (phase >= 5.49 && phase <= 5.76) grips = anchors.ring;
-              if (phase >= 5.82) grips = anchors.toggles;
+              if (phase >= 5.49 && phase <= 5.55) grips = anchors.spare;
+              if (phase >= 5.63) grips = anchors.toggles;
               if (grips) hands.forEach((hand, i) => check(hand, [0, -.033, -.013], grips[i]));
             }
           }
         }
       }
-      return { samples, worstContact, worstCuffGap, finite, extraFrontBar: model.parts.some(n => /^(retainer|insert|surface)-/.test(n.userData.id)) };
+      return { samples, worstContact, worstCuffGap, worstRimShift, dropBeforeRelease, finite, extraFrontBar: model.parts.some(n => /^(retainer|insert|surface)-/.test(n.userData.id)) };
     });
-    assert(result.finite && result.worstCuffGap < 1e-7 && !result.extraFrontBar && result.samples > 500 && result.worstContact < 1e-7, JSON.stringify(result));
+    assert(result.finite && result.worstRimShift<1e-7 && !result.dropBeforeRelease && result.worstCuffGap < 1e-7 && !result.extraFrontBar && result.samples > 500 && result.worstContact < 1e-7, JSON.stringify(result));
     console.log('Operator contacts across all bays and three scenarios passed.', result);
   } finally {
     await browser.close();

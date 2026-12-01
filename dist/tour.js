@@ -1,7 +1,7 @@
 export const chapters=[
  ['Easy-Release Edition','SwapRack 4.0','Three waste streams share a mobile frame. Turn the rack to inspect it, or scroll to take it apart.','frame','Main frame'],
  ['Access','Lift the covers','Each top handle lifts one lid about its rear hinge. The pedal opens the same cover through a separate metal linkage.','handle-2','Top handle'],
- ['Retention','Release the collars','Two front toggles draw the removable ring onto the folded sack mouth. The platform below carries the waste load.','clamps-2','Toggle latch'],
+ ['Retention','Release the collars','Two front clamps hold the folded sack mouth. Release both grips to let the fabric fall free while the slider supports the load.','clamps-2','Toggle latch'],
  ['Containment','Follow the sack','The woven sack folds around a fixed collar. The blue, green and red labels identify the three waste streams.','cuff-2','Woven cuff'],
  ['Transmission','Trace the linkage','The front pedal rotates a cross-shaft. Its crank raises the pinned push rod and turns the rocker beneath the lid.','linkage-2','Push rod'],
  ['Mobility','Inspect the base','The pull-out slide brings the released sack through the open front. Four braked swivel casters carry the assembled station.','slider-2','Transfer slide'],
